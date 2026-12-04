@@ -85,8 +85,19 @@ ASGI_APPLICATION = "config.asgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        # MySQL local (MySQL Workbench). Ajusta con variables de entorno:
+        #   DB_ENGINE=mysql|sqlite, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT
+        "ENGINE": os.environ.get("DB_ENGINE", "django.db.backends.mysql"),
+        "NAME": os.environ.get("DB_NAME", "finova"),
+        "USER": os.environ.get("DB_USER", "root"),
+        "PASSWORD": os.environ.get("DB_PASSWORD", "root"),
+        "HOST": os.environ.get("DB_HOST", "localhost"),
+        "PORT": os.environ.get("DB_PORT", "3306"),
+        "OPTIONS": {"charset": "utf8mb4"},
+        # Crea/actualiza las tablas con Django (migrate) sin warnings por
+        # campos de texto en claves. La BD también puede crearse con
+        # bd_mysql_workbench.sql y luego aplicar `manage.py migrate`.
+        "TEST": {"CHARSET": "utf8mb4", "COLLATION": "utf8mb4_unicode_ci"},
     }
 }
 
